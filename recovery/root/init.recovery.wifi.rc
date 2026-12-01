@@ -31,6 +31,11 @@ on fs
     mkdir /tmp/persist/hlos_rfs/shared 0777 root root
     symlink /tmp/persist /mnt/vendor/persist
 
+    # bind real persist data over the tmpfs one so qseecomd's TAs can see their storage
+    wait /dev/block/bootdevice/by-name/persist
+    mount ext4 /dev/block/bootdevice/by-name/persist /persist noatime nosuid nodev
+    mount none /persist/data /tmp/persist/data bind
+
     mkdir /tmp/rfs 0777 root root
     mkdir /tmp/rfs/readwrite 0777 root root
     mkdir /tmp/rfs/shared 0777 root root
